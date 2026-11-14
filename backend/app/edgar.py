@@ -204,4 +204,5 @@ def fetch_and_ingest_edgar_company(ticker: str) -> Dict[str, Any]:
         "chunks_indexed": len(records),
         "archive_storage": s3_info["storage"],
         "archive_uri": s3_info["uri"],
+        "presigned_url": s3_info.get("presigned_url"),
     }

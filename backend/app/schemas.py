@@ -36,6 +36,7 @@ class EdgarIngestResponse(BaseModel):
     chunks_indexed: int
     archive_storage: str
     archive_uri: str
+    presigned_url: Optional[str] = None
 
 
 class AskRequest(BaseModel):
