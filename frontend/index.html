@@ -38,12 +38,24 @@
             <span class="text-slate-500">Loading indexed filings...</span>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <label for="ticker-select" class="text-xs text-slate-400">Company Filter:</label>
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="edgar-ticker-input"
+            type="text"
+            maxlength="8"
+            placeholder="Ticker (e.g. NVDA, TSLA)"
+            class="bg-slate-950 border border-slate-700 text-slate-100 text-xs rounded-lg px-3 py-2 w-44 focus:outline-none focus:border-indigo-500"
+          />
+          <button
+            id="edgar-btn"
+            onclick="ingestEdgarTicker()"
+            class="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-medium text-xs px-3 py-2 rounded-lg transition"
+          >
+            ⚡ Index Live from SEC EDGAR
+          </button>
+          <label for="ticker-select" class="text-xs text-slate-400 ml-2">Filter:</label>
           <select id="ticker-select" class="bg-slate-800 border border-slate-700 text-slate-100 text-xs rounded-lg px-3 py-2 focus:outline-none focus:border-indigo-500">
-            <option value="">All Companies (AAPL &amp; MSFT)</option>
-            <option value="AAPL">Apple Inc. (AAPL — FY2024 10-K)</option>
-            <option value="MSFT">Microsoft Corp. (MSFT — FY2024 10-K)</option>
+            <option value="">All Indexed Companies</option>
           </select>
         </div>
       </div>
@@ -145,6 +157,12 @@
             📄 <strong>${d.ticker}</strong> (${d.company}) — ${d.document_name} (${d.chunk_count} chunks)
           </span>`
         ).join("");
+        const sel = document.getElementById("ticker-select");
+        const currentVal = sel.value;
+        sel.innerHTML = `<option value="">All Indexed Companies</option>` + docs.map(d =>
+          `<option value="${d.ticker}">${d.company} (${d.ticker} — ${d.year})</option>`
+        ).join("");
+        sel.value = currentVal;
       } catch (err) {
         docList.innerHTML = `<span class="text-red-400">Could not load documents (${err.message})</span>`;
       }
@@ -249,6 +267,38 @@
     document.getElementById("question-input").addEventListener("keydown", (e) => {
       if (e.key === "Enter") submitQuestion();
     });
+
+    
+    async function ingestEdgarTicker() {
+      const input = document.getElementById("edgar-ticker-input");
+      const btn = document.getElementById("edgar-btn");
+      const errorBox = document.getElementById("error-box");
+      const ticker = input.value.trim().toUpperCase();
+      if (!ticker) return;
+
+      btn.disabled = true;
+      btn.textContent = `Indexing ${ticker}...`;
+      errorBox.classList.add("hidden");
+
+      try {
+        const res = await fetch(`${API_BASE}/ingest/edgar`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ticker }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+        input.value = "";
+        await loadDocuments();
+        document.getElementById("ticker-select").value = data.ticker;
+      } catch (err) {
+        errorBox.textContent = `SEC EDGAR Error: ${err.message}`;
+        errorBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "⚡ Index Live from SEC EDGAR";
+      }
+    }
 
     loadDocuments();
   </script>

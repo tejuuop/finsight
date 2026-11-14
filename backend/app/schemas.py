@@ -17,6 +17,27 @@ class DocumentInfo(BaseModel):
     chunk_count: int
 
 
+class EdgarIngestRequest(BaseModel):
+    ticker: str = Field(
+        ...,
+        min_length=1,
+        max_length=10,
+        description="US public company stock ticker to fetch from SEC EDGAR (e.g., NVDA, TSLA, GOOGL, AMZN).",
+        examples=["NVDA"],
+    )
+
+
+class EdgarIngestResponse(BaseModel):
+    ticker: str
+    company: str
+    cik: str
+    document_name: str
+    year: int
+    chunks_indexed: int
+    archive_storage: str
+    archive_uri: str
+
+
 class AskRequest(BaseModel):
     question: str = Field(
         ...,
@@ -28,7 +49,7 @@ class AskRequest(BaseModel):
     ticker: Optional[str] = Field(
         default=None,
         max_length=10,
-        description="Optional company ticker filter (e.g., AAPL or MSFT).",
+        description="Optional company ticker filter (e.g., AAPL, MSFT, NVDA).",
         examples=["AAPL"],
     )
 

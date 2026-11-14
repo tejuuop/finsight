@@ -1,0 +1,18 @@
+NVIDIA CORP (NVDA) — Official SEC EDGAR Form 10-K Filing Summary
+CIK: 0001045810 | Industry Classification (SIC): Semiconductors & Related Devices | State of Incorporation: DE
+Latest 10-K Filing Date: 2026-02-25 (Accession Number: 0001045810-26-000021) | Fiscal Year End: 0131
+
+Item 1 & Item 1A. Business Overview and Industry Risk Profile:
+NVIDIA CORP operates in the Semiconductors & Related Devices sector and files audited annual reports (Form 10-K) with the U.S. Securities and Exchange Commission (SEC). Key regulatory and operational disclosures for NVIDIA CORP (NVDA) center on competitive dynamics within Semiconductors & Related Devices, macroeconomic demand fluctuations, capital allocation, supply chain and operational execution, and compliance with federal and international regulations.
+
+---
+
+NVIDIA CORP (NVDA) — SEC EDGAR XBRL Audited Financial Statements (Item 7. MD&A & Item 8)
+Document: NVDA_EDGAR_10K_2025.txt (Filing Date: 2026-02-25, Accession: 0001045810-26-000021)
+
+Historical Annual Financial Performance (in USD Billions, extracted from SEC EDGAR XBRL API):
+- Total Revenue (Net Sales): FY2021: $26.91B, FY2022: $26.97B, FY2023: $60.92B, FY2024: $130.50B, FY2025: $215.94B
+- Operating Income (Operating Profit): FY2021: $10.04B, FY2022: $4.22B, FY2023: $32.97B, FY2024: $81.45B, FY2025: $130.39B
+- Net Income (Net Profit): FY2021: $4.33B, FY2022: $9.75B, FY2023: $4.37B, FY2024: $29.76B, FY2025: $72.88B, FY2026: $120.07B
+
+Analytical Summary: These figures are retrieved directly from NVIDIA CORP audited XBRL disclosures submitted to the SEC EDGAR database under CIK 0001045810.
