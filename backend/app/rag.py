@@ -93,7 +93,7 @@ def generate_grounded_answer(
         config=types.GenerateContentConfig(
             system_instruction=SYSTEM_INSTRUCTION,
             temperature=0.1,
-            max_output_tokens=500,
+            max_output_tokens=1024,
         ),
     )
 
